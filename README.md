@@ -22,7 +22,20 @@ The raw data contains 7043 rows (customers) and 21 columns (features).The “Chu
 
 ## Overview of Project
 
-''mermaid
+'''
+mermaid
+
+flowchart LR
+  A["Load Data"] --> B["Data Cleaning and Pre-processing"]
+  B --> C["Model Selection and Training"]
+  C --> D["Hyperparameter Tuning"]
+  D --> E["Model Evaluation"]
+  E --> F["Model Serialisation"]
+  F --> G["Build FastAPI"]
+  G --> H["Dockerisation"]
+  H --> I["Test API Endpoints"]
+
+'''
 
 
 
