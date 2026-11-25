@@ -33,6 +33,7 @@ flowchart LR
   G --> H["Dockerisation"]
   H --> I["Test API Endpoints"]
 ```
+
 After cleaning and preprocessing the data, I tested 3 different models: logistic regression, SVM and XGBoost. The evaluation metrics used were . Logistic Regression had the best performance and. After serialising the model i then built the FastAPI backend and then the pytests for the FastAPI. After the tests ran sucessfully I created the dockerfile and built the docker image. After which I tested if I was able to run the application on the docker continer 
 
 
