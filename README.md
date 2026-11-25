@@ -32,6 +32,56 @@ flowchart LR
   F --> G["Build FastAPI"]
   G --> H["Dockerisation"]
   H --> I["Test API Endpoints"]
+```
+After cleaning and preprocessing the data, I tested 3 different models: logistic regression, SVM and XGBoost. The evaluation metrics used were . Logistic Regression had the best performance and. After serialising the model i then built the FastAPI backend and then the pytests for the FastAPI. After the tests ran sucessfully I created the dockerfile and built the docker image. After which I tested if I was able to run the application on the docker continer 
 
+
+## Challenges 
+
+**Decoupling MLflow from Deployment**
+
+One of the challenges I encountered was deploying the best-performing model from MLflow within Docker. Initially, I considered using the MLflow Model Registry URI to load the model directly into my FastAPI application. However, this introduced a dependency on my locally hosted MLflow tracking server, making the application less portable.
+
+To address this, I exported the best-performing model and its preprocessing pipeline as serialised artefacts within the project repository. This allowed FastAPI to load the model directly from the local directory, removing the need for the Docker container to communicate with my local MLflow server during inference.
+
+## Areas for improvement
+
+Serialising the model means that if I were to retrain it, I would have to manually export the best-performing model again. To overcome this, I could implement a CI/CD pipeline that automatically retrains the model, selects the best-performing run from MLflow, exports the artefacts, and rebuilds the Docker image.
+
+## How to Use
+
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+
+1. Clone the repository
+```bash
+git clone <repository-url>
+cd <repository-folder>
+```
+
+2. Build the Docker image
+```bash
+docker build -t churn-prediction-api .
+```
+
+3. Run the application
+```bash
+docker run -p 8000:8000 churn-prediction-api
+```
+
+4.Once the container is running, access the API documentation at:
+
+`http://localhost:8000/docs`
+
+5.Use the interactive Swagger UI to test the available API endpoints
+
+## Tech Stack
+* Language: Python 
+* Data Processing: Pandas, NumPy
+* Machine Learning: Scikit-learn, XGBoost
+* Experiment Tracking: MLflow
+* API Development: FastAPI
+* Testing: Pytest
+* Containerisation: Docker
 
 
