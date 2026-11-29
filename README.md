@@ -70,11 +70,11 @@ docker build -t churn-prediction-api .
 docker run -p 8000:8000 churn-prediction-api
 ```
 
-4.Once the container is running, access the API documentation at:
+4. Once the container is running, access the API documentation at:
 
 `http://localhost:8000/docs`
 
-5.Use the interactive Swagger UI to test the available API endpoints
+5. Use the interactive Swagger UI to test the available API endpoints
 
 ## Tech Stack
 * Language: Python 
